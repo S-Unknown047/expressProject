@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f7f7;
+            margin: 0;
+            padding: 0;
+        }
+        h1 {
+            text-align: center;
+            margin-top: 30px;
+        }
+        .messages-container {
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 20px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .message-card {
+            border-bottom: 1px solid #eee;
+            padding: 15px 0;
+        }
+        .message-card:last-child {
+            border-bottom: none;
+        }
+        .msg-text {
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+        .msg-author {
+            color: #888;
+            font-size: 0.95em;
+        }
+        .new-message-btn {
+            display: block;
+            margin: 30px auto 0 auto;
+            padding: 10px 20px;
+            background: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .new-message-btn:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h1>Messages</h1>
+    <div class="messages-container">
+        <% Messages.forEach((msg)=>{ %>
+            <div class="message-card">
+                <div class="msg-text"><%= msg.msg %></div>
+                <div class="msg-author">— <%= msg.author %></div>
+            </div>
+        <% }) %>
+        <a href="/message/new" class="new-message-btn">New Message</a>
+    </div>
+</body>
+</html>
